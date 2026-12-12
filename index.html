@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEN Stream Card Generator — @tenlee_team</title>
+  <title>TEN Stream Card — @tenlee_team</title>
 
-  <!-- Google Fonts: Inter, Noto Sans Thai, Noto Sans KR -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, Noto Sans Thai, Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,7 +25,7 @@
             'graphite-light': '#3C394A',
           },
           fontFamily: {
-            sans: ['Inter', '"Noto Sans Thai"', '"Noto Sans KR"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', '"Noto Sans Thai"', '"Noto Sans KR"', 'sans-serif'],
           },
         },
       },
@@ -34,12 +34,12 @@
 
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans Thai', 'Noto Sans KR', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Thai', 'Noto Sans KR', sans-serif;
       background-color: #EFEFF4;
       color: #2E2C39;
     }
 
-    /* Subtle checkerboard behind canvas preview to show transparent rounded corners */
+    /* Subtle dotted stage behind canvas preview */
     .preview-stage {
       background-color: #E2E0EC;
       background-image: radial-gradient(#C8C2DC 1px, transparent 1px);
@@ -65,6 +65,22 @@
       transform: scale(1.08);
     }
 
+    /* Color input clean styling */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 9999px;
+    }
+
     /* Toast animation */
     @keyframes slideUpFade {
       from {
@@ -87,23 +103,20 @@
   <header class="sticky top-0 z-30 bg-graphite text-crystal border-b border-white/10 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- Brand Icon -->
-        <div class="w-9 h-9 rounded-xl bg-amethyst text-graphite flex items-center justify-center font-extrabold text-lg shadow-inner">
+        <!-- Purple Play Icon Badge -->
+        <div class="w-9 h-9 rounded-xl bg-amethyst text-graphite flex items-center justify-center font-extrabold text-base shadow-inner shrink-0">
           ▶
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight flex items-center gap-2">
-            TEN Stream Card Generator
-            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amethyst/20 text-lilac border border-amethyst/30">
-              @tenlee_team
-            </span>
-          </h1>
-          <p class="text-xs text-lilac/80">สร้างการ์ดยอดสตรีม Spotify สไตล์สีทึบความละเอียดสูง</p>
-        </div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight flex items-center gap-2.5">
+          TEN Stream Card
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amethyst/20 text-lilac border border-amethyst/30">
+            @tenlee_team
+          </span>
+        </h1>
       </div>
 
       <!-- Palette Mini Legend -->
-      <div class="hidden md:flex items-center gap-2 bg-graphite-dark/80 px-3 py-1.5 rounded-full border border-white/10">
+      <div class="hidden sm:flex items-center gap-2 bg-graphite-dark/80 px-3 py-1.5 rounded-full border border-white/10">
         <span class="text-[11px] text-lilac/80 mr-1">Palette:</span>
         <span class="w-4 h-4 rounded-full bg-[#AFA3D6] border border-white/20" title="Soft Amethyst #AFA3D6"></span>
         <span class="w-4 h-4 rounded-full bg-[#D5CEEC] border border-white/20" title="Lilac Mist #D5CEEC"></span>
@@ -120,6 +133,32 @@
       <!-- ==================== LEFT PANEL: CONTROLS ==================== -->
       <section class="lg:col-span-5 space-y-5">
 
+        <!-- 0. Platform Switcher (Spotify / YouTube Music) -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-lilac/60">
+          <div class="grid grid-cols-2 gap-1.5" id="platformSwitcher">
+            <button
+              type="button"
+              data-platform="spotify"
+              class="platform-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 01-.857.208c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 01-.277-1.215c3.809-.87 7.076-.496 9.713 1.115a.623.623 0 01.206.856zm1.224-2.723a.78.78 0 01-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 01-.452-1.493c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 01.256 1.073zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 11-.543-1.794c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 01-.954 1.612z"/>
+              </svg>
+              Spotify
+            </button>
+            <button
+              type="button"
+              data-platform="ytmusic"
+              class="platform-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 16.5c-3.59 0-6.5-2.91-6.5-6.5S8.41 5.5 12 5.5s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5zm-2-9.5v6l5.2-3-5.2-3z"/>
+              </svg>
+              YouTube Music
+            </button>
+          </div>
+        </div>
+
         <!-- 1. Theme Presets & Color Customization -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-lilac/60">
           <div class="flex items-center justify-between mb-3.5">
@@ -127,7 +166,7 @@
               <span class="w-2 h-2 rounded-full bg-amethyst"></span>
               ธีมสีทึบ (Solid Color Presets)
             </h2>
-            <button id="toggleCustomColorsBtn" type="button" class="text-xs font-semibold text-graphite/70 hover:text-graphite underline underline-offset-2 transition">
+            <button id="toggleCustomColorsBtn" type="button" class="text-xs font-semibold text-graphite/70 hover:text-graphite underline underline-offset-2 transition cursor-pointer">
               ปรับสีแยกส่วน
             </button>
           </div>
@@ -137,10 +176,10 @@
             <!-- Populated by JS -->
           </div>
 
-          <!-- Fine-grained Color Swatches (Collapsible) -->
+          <!-- Fine-grained Color Pickers & Swatches (Collapsible) -->
           <div id="customColorsPanel" class="hidden mt-4 pt-4 border-t border-crystal space-y-3">
-            <p class="text-xs text-graphite/60 font-medium">เลือกสีจากพาเลทสำหรับแต่ละองค์ประกอบ:</p>
-            <div id="elementColorRows" class="space-y-2.5">
+            <p class="text-xs text-graphite/60 font-medium">เลือกสีจากพาเลท หรือจิ้มสีอิสระสำหรับแต่ละส่วน:</p>
+            <div id="elementColorRows" class="space-y-3">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -160,16 +199,34 @@
               id="songTitleInput"
               type="text"
               value="Sweet As Sin"
-              placeholder="เช่น Sweet As Sin, 몽중몽; Dream In A Dream"
+              placeholder="พิมพ์ชื่อเพลง หรือเลือกจากรายการด้านล่าง"
               class="w-full px-3.5 py-2.5 rounded-xl bg-crystal/70 border border-lilac focus:outline-none focus:ring-2 focus:ring-amethyst focus:bg-white text-sm font-medium text-graphite transition"
             />
-            <!-- Quick-fill Chips -->
-            <div class="mt-2 flex flex-wrap gap-1.5" id="songChips">
-              <!-- Populated by JS -->
+
+            <!-- Search/Filter & All 31 Songs Scrollable Grid -->
+            <div class="mt-2.5 p-2.5 rounded-xl bg-crystal/50 border border-lilac/60 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="relative flex-1">
+                  <svg class="w-3.5 h-3.5 text-graphite/45 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                  </svg>
+                  <input
+                    id="songSearchInput"
+                    type="text"
+                    placeholder="ค้นหาเพลงของเตนล์ (31 เพลง)..."
+                    class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-lilac/70 text-xs text-graphite focus:outline-none focus:ring-2 focus:ring-amethyst"
+                  />
+                </div>
+                <span id="songCountBadge" class="text-[11px] font-semibold text-graphite/60 shrink-0 tabular-nums">31 เพลง</span>
+              </div>
+
+              <div id="songChips" class="max-h-36 overflow-y-auto pr-1 flex flex-wrap gap-1.5">
+                <!-- Populated by JS -->
+              </div>
             </div>
           </div>
 
-          <!-- Artist & Stream Count -->
+          <!-- Artist & Stream/Play Count -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="artistInput" class="block text-xs font-semibold text-graphite/80 mb-1.5">ชื่อศิลปิน (Artist)</label>
@@ -184,7 +241,7 @@
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="streamInput" class="text-xs font-semibold text-graphite/80">ยอดสตรีม (Streams)</label>
+                <label id="streamInputLabel" for="streamInput" class="text-xs font-semibold text-graphite/80">ยอดสตรีม (Streams)</label>
                 <label class="inline-flex items-center gap-1 cursor-pointer select-none">
                   <input id="autoCommaToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-graphite" />
                   <span class="text-[11px] text-graphite/60">ใส่ลูกน้ำอัตโนมัติ</span>
@@ -193,16 +250,16 @@
               <input
                 id="streamInput"
                 type="text"
-                inputmode="numeric"
                 value="9,002,581"
-                placeholder="9,002,581"
+                placeholder="9,002,581 หรือ 9.1M"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-crystal/70 border border-lilac focus:outline-none focus:ring-2 focus:ring-amethyst focus:bg-white text-sm font-semibold text-graphite tabular-nums transition"
               />
+              <p id="ytStreamHint" class="hidden mt-1 text-[10px] text-graphite/55">รองรับทั้งตัวเลขเต็ม (9,002,581) หรือแบบย่อ (9.1M)</p>
             </div>
           </div>
         </div>
 
-        <!-- 3. Left Element & Layout Style -->
+        <!-- 3. Left Element, Layout Size & Extras -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-lilac/60 space-y-4">
           <h2 class="text-sm font-bold text-graphite flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-amethyst"></span>
@@ -249,7 +306,7 @@
                   อัปโหลด
                   <input id="coverFileInput" type="file" accept="image/*" class="hidden" />
                 </label>
-                <button id="clearCoverBtn" type="button" class="hidden px-2 py-1.5 rounded-lg bg-white text-graphite/70 hover:text-red-600 text-xs font-semibold border border-lilac transition">
+                <button id="clearCoverBtn" type="button" class="hidden px-2 py-1.5 rounded-lg bg-white text-graphite/70 hover:text-red-600 text-xs font-semibold border border-lilac transition cursor-pointer">
                   ลบ
                 </button>
               </div>
@@ -261,7 +318,7 @@
             <label class="block text-xs font-semibold text-graphite/80 mb-2">ขนาดภาพ (Layout Size)</label>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="layoutSizeGroup">
               <button type="button" data-layout="banner" class="layout-btn px-3 py-2.5 rounded-xl text-left border transition">
-                <div class="text-xs font-bold">แถบยาว Spotify</div>
+                <div class="text-xs font-bold">แถบยาว</div>
                 <div class="text-[11px] opacity-70">Banner 1200×280</div>
               </button>
               <button type="button" data-layout="card" class="layout-btn px-3 py-2.5 rounded-xl text-left border transition">
@@ -276,7 +333,7 @@
           </div>
 
           <!-- Extras Toggles -->
-          <div class="pt-3 border-t border-crystal space-y-3">
+          <div class="pt-3 border-t border-crystal space-y-2.5">
             <label class="block text-xs font-semibold text-graphite/80">ตัวเลือกเสริม (Extras)</label>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -294,18 +351,30 @@
                 <span class="text-xs font-medium text-graphite">มุมโค้ง (Rounded)</span>
                 <input id="roundedToggle" type="checkbox" checked class="w-4 h-4 accent-graphite rounded" />
               </label>
+
+              <!-- Platform Badge -->
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-crystal/60 border border-lilac/50 cursor-pointer hover:bg-crystal transition">
+                <span class="text-xs font-medium text-graphite">แสดงป้ายแพลตฟอร์ม</span>
+                <input id="platformBadgeToggle" type="checkbox" class="w-4 h-4 accent-graphite rounded" />
+              </label>
+
+              <!-- Suffix plays/streams -->
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-crystal/60 border border-lilac/50 cursor-pointer hover:bg-crystal transition">
+                <span id="suffixToggleLabel" class="text-xs font-medium text-graphite">ต่อท้ายคำว่า "streams"</span>
+                <input id="suffixToggle" type="checkbox" class="w-4 h-4 accent-graphite rounded" />
+              </label>
             </div>
 
             <!-- Milestone Pill -->
             <div class="p-2.5 rounded-xl bg-crystal/60 border border-lilac/50 space-y-2">
               <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-xs font-medium text-graphite">แสดงป้าย Milestone (เช่น 9M STREAMS)</span>
+                <span id="milestoneToggleLabel" class="text-xs font-medium text-graphite">แสดงป้าย Milestone (เช่น 9M STREAMS)</span>
                 <input id="milestoneToggle" type="checkbox" class="w-4 h-4 accent-graphite rounded" />
               </label>
               <input
                 id="milestoneCustomInput"
                 type="text"
-                placeholder="ปล่อยว่างเพื่อคำนวณอัตโนมัติ (เช่น 9M STREAMS)"
+                placeholder="ปล่อยว่างเพื่อคำนวณอัตโนมัติ"
                 class="hidden w-full px-3 py-1.5 rounded-lg bg-white border border-lilac text-xs font-medium text-graphite focus:outline-none focus:ring-2 focus:ring-amethyst"
               />
             </div>
@@ -313,7 +382,7 @@
             <!-- Watermark -->
             <div class="p-2.5 rounded-xl bg-crystal/60 border border-lilac/50 space-y-2">
               <label class="flex items-center justify-between cursor-pointer">
-                <span class="text-xs font-medium text-graphite">ลายน้ำบ้านเบส (Watermark)</span>
+                <span class="text-xs font-medium text-graphite">ลายน้ำ TLT (Watermark)</span>
                 <input id="watermarkToggle" type="checkbox" checked class="w-4 h-4 accent-graphite rounded" />
               </label>
               <input
@@ -329,7 +398,7 @@
       </section>
 
       <!-- ==================== RIGHT PANEL: STICKY PREVIEW & CAPTION ==================== -->
-      <section class="lg:col-span-7 lg:sticky lg:top-22 space-y-5">
+      <section class="lg:col-span-7 lg:sticky lg:top-20 space-y-5">
 
         <!-- Live Canvas Preview Card -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-lilac/60">
@@ -378,7 +447,7 @@
           </div>
         </div>
 
-        <!-- Bonus: X (Twitter) Caption Generator -->
+        <!-- X (Twitter) Caption Generator -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-lilac/60 space-y-3.5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold text-graphite flex items-center gap-2">
@@ -397,13 +466,13 @@
             </button>
           </div>
 
-          <!-- Optional Spotify Link -->
+          <!-- Optional Track Link -->
           <div>
-            <label for="spotifyLinkInput" class="block text-xs font-semibold text-graphite/75 mb-1">ลิงก์ Spotify (ไม่บังคับ)</label>
+            <label id="trackLinkLabel" for="trackLinkInput" class="block text-xs font-semibold text-graphite/75 mb-1">ลิงก์ Spotify (ไม่บังคับ)</label>
             <input
-              id="spotifyLinkInput"
+              id="trackLinkInput"
               type="url"
-              value="https://open.spotify.com/track/4DwZu2Ou..."
+              value=""
               placeholder="https://open.spotify.com/track/..."
               class="w-full px-3.5 py-2 rounded-xl bg-crystal/70 border border-lilac focus:outline-none focus:ring-2 focus:ring-amethyst focus:bg-white text-xs font-medium text-graphite transition"
             />
@@ -429,28 +498,29 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS & PRESETS
+    // 1. CONSTANTS, SONGS & PRESETS
     // =========================================================================
     const PALETTE_SWATCHES = [
       { name: 'Deep Graphite', hex: '#2E2C39' },
       { name: 'Soft Amethyst', hex: '#AFA3D6' },
       { name: 'Lilac Mist', hex: '#D5CEEC' },
       { name: 'Crystal Haze', hex: '#EFEFF4' },
-      { name: 'Muted Plum', hex: '#58526B' },
-      { name: 'Soft Slate', hex: '#7A7391' },
-      { name: 'Spotify Dark', hex: '#2A2A2A' },
+      { name: 'Deep Plum', hex: '#48425E' },
+      { name: 'Muted Slate', hex: '#5E5A70' },
+      { name: 'Accent Violet', hex: '#7C6EA8' },
+      { name: 'Spotify Dark', hex: '#121212' },
+      { name: 'YT Music Dark', hex: '#030303' },
       { name: 'Pure White', hex: '#FFFFFF' },
-      { name: 'Spotify Gray', hex: '#B3B3B3' },
     ];
 
-    const THEME_PRESETS = [
+    const BASE_PRESETS = [
       {
         id: 'deep-graphite',
         name: 'Deep Graphite',
         subtitle: 'Dark Theme',
         bg: '#2E2C39',
         title: '#EFEFF4',
-        artist: '#D5CEEC',
+        artist: '#AFA3D6',
         stream: '#EFEFF4',
         accent: '#AFA3D6',
       },
@@ -460,7 +530,7 @@
         subtitle: 'Signature Purple',
         bg: '#AFA3D6',
         title: '#2E2C39',
-        artist: '#EFEFF4',
+        artist: '#48425E',
         stream: '#2E2C39',
         accent: '#2E2C39',
       },
@@ -470,7 +540,7 @@
         subtitle: 'Pastel Lilac',
         bg: '#D5CEEC',
         title: '#2E2C39',
-        artist: '#58526B',
+        artist: '#57526E',
         stream: '#2E2C39',
         accent: '#2E2C39',
       },
@@ -480,31 +550,68 @@
         subtitle: 'Light Theme',
         bg: '#EFEFF4',
         title: '#2E2C39',
-        artist: '#7A7391',
+        artist: '#5E5A70',
         stream: '#2E2C39',
-        accent: '#AFA3D6',
+        accent: '#7C6EA8',
       },
-      {
-        id: 'spotify-classic',
+    ];
+
+    const PLATFORM_DARK_PRESETS = {
+      spotify: {
+        id: 'platform-classic',
         name: 'Spotify Classic',
         subtitle: 'Original Dark',
-        bg: '#2A2A2A',
+        bg: '#121212',
         title: '#FFFFFF',
         artist: '#B3B3B3',
         stream: '#FFFFFF',
         accent: '#FFFFFF',
       },
-    ];
+      ytmusic: {
+        id: 'platform-classic',
+        name: 'YT Music Dark',
+        subtitle: 'Original Dark',
+        bg: '#030303',
+        title: '#FFFFFF',
+        artist: '#AAAAAA',
+        stream: '#FFFFFF',
+        accent: '#FFFFFF',
+      },
+    };
 
-    const POPULAR_SONGS = [
-      'Sweet As Sin',
-      'Nightwalker',
-      'STUNNER',
-      '몽중몽; Dream In A Dream',
+    // Complete list of all 31 TEN songs in exact order
+    const ALL_SONGS = [
+      'Dream In A Dream',
+      'Dream In A Dream inst.',
+      'New Heroes',
+      'New Heroes inst.',
       'Paint Me Naked',
+      'Paint Me Naked inst.',
       'Birthday',
+      'Birthday inst.',
+      'Nightwalker',
       'Water',
+      'Dangerous',
+      'ON TEN',
       'Shadow',
+      'Lie With You',
+      'STUNNER',
+      'Enough For Me',
+      'BAMBOLA',
+      'Sweet As Sin',
+      'Waves',
+      'Butterfly',
+      'STUNNER (English ver.)',
+      'Flash',
+      'Silence',
+      'Burn It Up',
+      'All Good',
+      'Living Now',
+      'Yumenotsuzuki',
+      'If You Don’t Mean It',
+      'No Pressure',
+      'OUTWEST',
+      'IRL',
     ];
 
     const LAYOUTS = {
@@ -517,15 +624,17 @@
     // 2. APPLICATION STATE
     // =========================================================================
     const state = {
+      platform: 'spotify', // 'spotify' | 'ytmusic'
       activePreset: 'deep-graphite',
       colors: {
         bg: '#2E2C39',
         title: '#EFEFF4',
-        artist: '#D5CEEC',
+        artist: '#AFA3D6',
         stream: '#EFEFF4',
         accent: '#AFA3D6',
       },
       songTitle: 'Sweet As Sin',
+      songSearch: '',
       artist: 'TEN',
       streamCount: '9,002,581',
       autoComma: true,
@@ -535,11 +644,13 @@
       layout: 'banner', // 'banner' | 'card' | 'square'
       explicit: false,
       rounded: true,
+      showPlatformBadge: false,
+      showSuffix: false, // false for Spotify, true for YT Music by default
       showMilestone: false,
       milestoneCustom: '',
       showWatermark: true,
       watermarkText: '@tenlee_team',
-      spotifyLink: 'https://open.spotify.com/track/4DwZu2Ou...',
+      trackLink: '',
     };
 
     // =========================================================================
@@ -548,15 +659,20 @@
     const canvas = document.getElementById('streamCanvas');
     const ctx = canvas.getContext('2d');
 
+    const platformBtns = document.querySelectorAll('.platform-btn');
     const presetGrid = document.getElementById('presetGrid');
     const toggleCustomColorsBtn = document.getElementById('toggleCustomColorsBtn');
     const customColorsPanel = document.getElementById('customColorsPanel');
     const elementColorRows = document.getElementById('elementColorRows');
 
     const songTitleInput = document.getElementById('songTitleInput');
+    const songSearchInput = document.getElementById('songSearchInput');
+    const songCountBadge = document.getElementById('songCountBadge');
     const songChips = document.getElementById('songChips');
     const artistInput = document.getElementById('artistInput');
+    const streamInputLabel = document.getElementById('streamInputLabel');
     const streamInput = document.getElementById('streamInput');
+    const ytStreamHint = document.getElementById('ytStreamHint');
     const autoCommaToggle = document.getElementById('autoCommaToggle');
 
     const leftBtns = document.querySelectorAll('.left-btn');
@@ -573,7 +689,11 @@
 
     const explicitToggle = document.getElementById('explicitToggle');
     const roundedToggle = document.getElementById('roundedToggle');
+    const platformBadgeToggle = document.getElementById('platformBadgeToggle');
+    const suffixToggle = document.getElementById('suffixToggle');
+    const suffixToggleLabel = document.getElementById('suffixToggleLabel');
     const milestoneToggle = document.getElementById('milestoneToggle');
+    const milestoneToggleLabel = document.getElementById('milestoneToggleLabel');
     const milestoneCustomInput = document.getElementById('milestoneCustomInput');
     const watermarkToggle = document.getElementById('watermarkToggle');
     const watermarkInput = document.getElementById('watermarkInput');
@@ -581,7 +701,8 @@
     const downloadBtn = document.getElementById('downloadBtn');
     const copyImageBtn = document.getElementById('copyImageBtn');
 
-    const spotifyLinkInput = document.getElementById('spotifyLinkInput');
+    const trackLinkLabel = document.getElementById('trackLinkLabel');
+    const trackLinkInput = document.getElementById('trackLinkInput');
     const captionOutput = document.getElementById('captionOutput');
     const copyCaptionBtn = document.getElementById('copyCaptionBtn');
 
@@ -597,7 +718,7 @@
       toastMessage.textContent = message;
       toastIcon.textContent = icon;
       toastEl.classList.remove('hidden', 'toast-enter');
-      void toastEl.offsetWidth; // trigger reflow
+      void toastEl.offsetWidth;
       toastEl.classList.add('toast-enter');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
@@ -605,34 +726,58 @@
       }, 2800);
     }
 
-    function formatNumberWithCommas(val) {
-      const digits = val.replace(/[^\d]/g, '');
+    function getActivePresets() {
+      return [...BASE_PRESETS, PLATFORM_DARK_PRESETS[state.platform]];
+    }
+
+    // Formats numeric strings with commas while allowing shorthand like "9.1M" or "850K"
+    function formatStreamInput(val) {
+      const trimmed = val.trim();
+      if (/[a-zA-Z.]/.test(trimmed)) {
+        return val; // Keep shorthand intact (e.g., 9.1M)
+      }
+      const digits = trimmed.replace(/[^\d]/g, '');
       if (!digits) return '';
       return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
 
-    function parseStreamNumber(str) {
-      const digits = str.replace(/[^\d]/g, '');
+    // Parse full numbers (9,002,581) OR shorthand (9.1M, 850K) into numeric value
+    function parseStreamValue(str) {
+      const clean = str.trim().replace(/,/g, '');
+      const shorthandMatch = clean.match(/^([\d.]+)\s*([kmbKMB])$/);
+      if (shorthandMatch) {
+        const base = parseFloat(shorthandMatch[1]);
+        const unit = shorthandMatch[2].toUpperCase();
+        if (isNaN(base)) return 0;
+        if (unit === 'B') return Math.floor(base * 1_000_000_000);
+        if (unit === 'M') return Math.floor(base * 1_000_000);
+        if (unit === 'K') return Math.floor(base * 1_000);
+      }
+      const digits = clean.replace(/[^\d]/g, '');
       return digits ? parseInt(digits, 10) : 0;
     }
 
     function getAutoMilestoneText() {
-      const num = parseStreamNumber(state.streamCount);
+      const num = parseStreamValue(state.streamCount);
+      const unitWord = state.platform === 'ytmusic' ? 'PLAYS' : 'STREAMS';
       if (num >= 1_000_000) {
         const millions = Math.floor(num / 1_000_000);
-        return `${millions}M STREAMS`;
+        return `${millions}M ${unitWord}`;
       } else if (num >= 1_000) {
         const thousands = Math.floor(num / 1_000);
-        return `${thousands}K STREAMS`;
+        return `${thousands}K ${unitWord}`;
       }
-      return 'SPOTIFY STREAMS';
+      return state.platform === 'ytmusic' ? 'YOUTUBE MUSIC' : 'SPOTIFY STREAMS';
     }
 
+    // Clean hashtag generator: strips punctuation, apostrophes, parentheses, spaces
     function sanitizeForHashtag(title) {
-      // Remove Korean/punctuation if mixed, or keep English alphanumeric words
-      const englishOnly = title.replace(/[^a-zA-Z0-9\s]/g, ' ').trim();
-      if (!englishOnly) return title.replace(/\s+/g, '');
-      return englishOnly
+      const cleaned = title
+        .replace(/['’`]/g, '')
+        .replace(/[^a-zA-Z0-9\s]/g, ' ')
+        .trim();
+      if (!cleaned) return title.replace(/\s+/g, '');
+      return cleaned
         .split(/\s+/)
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
         .join('');
@@ -644,6 +789,7 @@
 
     function hexToRgba(hex, alpha) {
       const clean = hex.replace('#', '');
+      if (clean.length !== 6) return `rgba(255, 255, 255, ${alpha})`;
       const bigint = parseInt(clean, 16);
       const r = (bigint >> 16) & 255;
       const g = (bigint >> 8) & 255;
@@ -651,7 +797,6 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    // Rounded rectangle helper for Canvas
     function roundRectPath(ctx, x, y, w, h, r) {
       const radius = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
@@ -663,7 +808,6 @@
       ctx.closePath();
     }
 
-    // Truncate text with ellipsis if it exceeds maxWidth
     function fitTextWithEllipsis(ctx, text, maxWidth) {
       if (ctx.measureText(text).width <= maxWidth) return text;
       let truncated = text;
@@ -674,11 +818,45 @@
     }
 
     // =========================================================================
-    // 5. UI RENDERERS (PRESETS, SWATCHES, CHIPS, ACTIVE STATES)
+    // 5. UI RENDERERS
     // =========================================================================
+    function updatePlatformUI() {
+      const isYT = state.platform === 'ytmusic';
+
+      platformBtns.forEach((btn) => {
+        const active = btn.dataset.platform === state.platform;
+        btn.className = `platform-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+          active
+            ? 'bg-graphite text-crystal shadow-sm'
+            : 'text-graphite/70 hover:bg-crystal/80 hover:text-graphite'
+        }`;
+      });
+
+      streamInputLabel.textContent = isYT ? 'ยอดเล่น (Plays)' : 'ยอดสตรีม (Streams)';
+      ytStreamHint.classList.toggle('hidden', !isYT);
+      suffixToggleLabel.textContent = isYT ? 'ต่อท้ายคำว่า "plays"' : 'ต่อท้ายคำว่า "streams"';
+      milestoneToggleLabel.textContent = isYT
+        ? 'แสดงป้าย Milestone (เช่น 9M PLAYS)'
+        : 'แสดงป้าย Milestone (เช่น 9M STREAMS)';
+
+      trackLinkLabel.textContent = isYT ? 'ลิงก์ YouTube Music (ไม่บังคับ)' : 'ลิงก์ Spotify (ไม่บังคับ)';
+      trackLinkInput.placeholder = isYT
+        ? 'https://music.youtube.com/watch?v=...'
+        : 'https://open.spotify.com/track/...';
+
+      // If currently on platform-classic preset, update colors to match the new platform's dark theme
+      if (state.activePreset === 'platform-classic') {
+        const p = PLATFORM_DARK_PRESETS[state.platform];
+        state.colors = { bg: p.bg, title: p.title, artist: p.artist, stream: p.stream, accent: p.accent };
+      }
+
+      renderPresets();
+      renderCustomColorRows();
+    }
+
     function renderPresets() {
       presetGrid.innerHTML = '';
-      THEME_PRESETS.forEach((preset) => {
+      getActivePresets().forEach((preset) => {
         const isActive = state.activePreset === preset.id;
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -723,7 +901,7 @@
         { key: 'bg', label: 'พื้นหลัง (Background)' },
         { key: 'title', label: 'ชื่อเพลง (Song Title)' },
         { key: 'artist', label: 'ชื่อศิลปิน (Artist)' },
-        { key: 'stream', label: 'ยอดสตรีม (Streams)' },
+        { key: 'stream', label: 'ยอดสตรีม (Count)' },
         { key: 'accent', label: 'ไอคอน/ป้าย (Accent)' },
       ];
 
@@ -736,10 +914,25 @@
         label.className = 'text-xs font-semibold text-graphite/80';
         label.textContent = el.label;
 
-        const swatchWrap = document.createElement('div');
-        swatchWrap.className = 'flex items-center gap-1.5';
+        const controlsWrap = document.createElement('div');
+        controlsWrap.className = 'flex items-center gap-1.5 flex-wrap';
 
-        PALETTE_SWATCHES.forEach((sw) => {
+        // Native color picker
+        const colorPicker = document.createElement('input');
+        colorPicker.type = 'color';
+        colorPicker.value = state.colors[el.key];
+        colorPicker.title = 'เลือกสีอิสระ';
+        colorPicker.className = 'w-6 h-6 rounded-full mr-1';
+        colorPicker.addEventListener('input', (e) => {
+          state.activePreset = null;
+          state.colors[el.key] = e.target.value;
+          renderPresets();
+          drawCanvas();
+        });
+        controlsWrap.appendChild(colorPicker);
+
+        // Quick palette swatches
+        PALETTE_SWATCHES.slice(0, 7).forEach((sw) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.title = `${sw.name} (${sw.hex})`;
@@ -756,26 +949,41 @@
             drawCanvas();
           });
 
-          swatchWrap.appendChild(btn);
+          controlsWrap.appendChild(btn);
         });
 
         row.appendChild(label);
-        row.appendChild(swatchWrap);
+        row.appendChild(controlsWrap);
         elementColorRows.appendChild(row);
       });
     }
 
     function renderSongChips() {
+      const query = state.songSearch.trim().toLowerCase();
+      const filtered = ALL_SONGS.filter((s) => s.toLowerCase().includes(query));
+
+      songCountBadge.textContent = `${filtered.length} เพลง`;
       songChips.innerHTML = '';
-      POPULAR_SONGS.forEach((song) => {
+
+      if (filtered.length === 0) {
+        songChips.innerHTML = `<span class="text-xs text-graphite/50 py-1">ไม่พบเพลงที่ค้นหา</span>`;
+        return;
+      }
+
+      filtered.forEach((song) => {
+        const isActive = state.songTitle.trim() === song;
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.textContent = song;
-        chip.className =
-          'px-2.5 py-1 rounded-lg bg-crystal hover:bg-lilac text-[11px] font-medium text-graphite/85 transition cursor-pointer border border-lilac/60';
+        chip.className = `px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer border ${
+          isActive
+            ? 'bg-graphite text-crystal border-graphite font-semibold shadow-sm'
+            : 'bg-white hover:bg-lilac/60 text-graphite/85 border-lilac/60'
+        }`;
         chip.addEventListener('click', () => {
           state.songTitle = song;
           songTitleInput.value = song;
+          renderSongChips();
           drawCanvas();
           updateCaption();
         });
@@ -784,7 +992,6 @@
     }
 
     function updateButtonStates() {
-      // Left Element buttons
       leftBtns.forEach((btn) => {
         const active = btn.dataset.left === state.leftElement;
         btn.className = `left-btn px-2.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1.5 cursor-pointer ${
@@ -797,7 +1004,6 @@
       trackNumberBox.classList.toggle('hidden', state.leftElement !== 'number');
       coverUploadBox.classList.toggle('hidden', state.leftElement !== 'cover');
 
-      // Layout buttons
       layoutBtns.forEach((btn) => {
         const active = btn.dataset.layout === state.layout;
         btn.className = `layout-btn px-3 py-2.5 rounded-xl text-left border transition cursor-pointer ${
@@ -813,9 +1019,53 @@
     // =========================================================================
     // 6. HIGH-DPI CANVAS RENDERER (2x RETINA)
     // =========================================================================
+    function drawPlatformIcon(ctx, platform, cx, cy, r, color) {
+      ctx.save();
+      if (platform === 'ytmusic') {
+        // YouTube Music circular play emblem
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1.8, r * 0.16);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        const tri = r * 0.52;
+        ctx.beginPath();
+        ctx.moveTo(cx - tri * 0.45, cy - tri * 0.65);
+        ctx.lineTo(cx + tri * 0.72, cy);
+        ctx.lineTo(cx - tri * 0.45, cy + tri * 0.65);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Spotify circle with 3 sound waves
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = state.colors.bg;
+        ctx.lineCap = 'round';
+
+        const waves = [
+          { yOff: -r * 0.28, halfW: r * 0.52, lw: r * 0.16, bend: -r * 0.12 },
+          { yOff: r * 0.02, halfW: r * 0.43, lw: r * 0.14, bend: -r * 0.1 },
+          { yOff: r * 0.3, halfW: r * 0.34, lw: r * 0.12, bend: -r * 0.08 },
+        ];
+        waves.forEach((w) => {
+          ctx.lineWidth = w.lw;
+          ctx.beginPath();
+          ctx.moveTo(cx - w.halfW, cy + w.yOff);
+          ctx.quadraticCurveTo(cx, cy + w.yOff + w.bend, cx + w.halfW, cy + w.yOff + r * 0.06);
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
     function drawCanvas() {
       const layoutSpec = LAYOUTS[state.layout];
-      const scale = 2; // 2x high-DPI internal resolution
+      const scale = 2; // 2x Retina
       const W = layoutSpec.width;
       const H = layoutSpec.height;
 
@@ -824,33 +1074,29 @@
 
       ctx.save();
       ctx.scale(scale, scale);
-
-      // Clear canvas (transparent outside rounded corners)
       ctx.clearRect(0, 0, W, H);
 
-      // 1. Solid Background with optional rounded corners
+      // 1. Solid Background
       const cornerRadius = state.rounded ? (state.layout === 'banner' ? 24 : 36) : 0;
       roundRectPath(ctx, 0, 0, W, H, cornerRadius);
       ctx.fillStyle = state.colors.bg;
       ctx.fill();
       ctx.clip();
 
-      // 2. Layout Geometry
       const isBanner = state.layout === 'banner';
       const isCard = state.layout === 'card';
-      const isSquare = state.layout === 'square';
+      const isYT = state.platform === 'ytmusic';
 
       const padX = isBanner ? 64 : isCard ? 88 : 80;
       const centerY = H / 2;
 
-      // For Card / Square, draw a subtle inner Spotify-row container surface for extra depth while keeping flat solid aesthetic
+      // Subtle inner container on Card / Square layouts
       if (!isBanner) {
-        const rowH = isCard ? 220 : 230;
+        const rowH = isCard ? 226 : 236;
         const rowY = centerY - rowH / 2;
         const rowX = padX - 24;
         const rowW = W - (padX - 24) * 2;
         roundRectPath(ctx, rowX, rowY, rowW, rowH, 24);
-        // Subtle tint overlay using title color at 6% opacity
         ctx.fillStyle = hexToRgba(state.colors.title, 0.06);
         ctx.fill();
         ctx.strokeStyle = hexToRgba(state.colors.title, 0.12);
@@ -858,17 +1104,17 @@
         ctx.stroke();
       }
 
-      // 3. Milestone Pill (Top-Left for Card/Square, or subtle top-left above row in Banner)
+      // 2. Top-Left Milestone Pill
       if (state.showMilestone) {
         const pillText = (state.milestoneCustom.trim() || getAutoMilestoneText()).toUpperCase();
-        ctx.font = '700 22px Inter, "Noto Sans Thai", "Noto Sans KR", sans-serif';
+        ctx.font = '700 22px "Plus Jakarta Sans", Inter, "Noto Sans Thai", sans-serif';
         const textW = ctx.measureText(pillText).width;
         const pillPadX = 22;
         const pillH = 42;
         const pillW = textW + pillPadX * 2;
 
-        const pillX = isBanner ? padX : padX;
-        const pillY = isBanner ? 24 : centerY - (isCard ? 195 : 210);
+        const pillX = padX;
+        const pillY = isBanner ? 22 : centerY - (isCard ? 200 : 215);
 
         roundRectPath(ctx, pillX, pillY, pillW, pillH, 999);
         ctx.fillStyle = hexToRgba(state.colors.accent, 0.22);
@@ -883,46 +1129,80 @@
         ctx.fillText(pillText, pillX + pillPadX, pillY + pillH / 2 + 1);
       }
 
-      // Vertical shift if Banner + Milestone pill is active so nothing collides
-      const rowCenterY = isBanner && state.showMilestone ? centerY + 18 : centerY;
+      // 3. Top-Right Platform Badge (Optional)
+      if (state.showPlatformBadge) {
+        const labelText = isYT ? 'YouTube Music' : 'Spotify';
+        ctx.font = '600 20px "Plus Jakarta Sans", Inter, sans-serif';
+        const textW = ctx.measureText(labelText).width;
+        const iconR = 11;
+        const badgePadX = 16;
+        const badgeH = 36;
+        const badgeW = badgePadX * 2 + iconR * 2 + 10 + textW;
+        const badgeX = W - padX - badgeW;
+        const badgeY = isBanner ? 24 : centerY - (isCard ? 197 : 212);
 
-      // 4. Right Side: Stream Count (measure first to know max width for title)
-      const streamText = state.streamCount.trim() || '0';
-      const streamFontSize = isBanner ? 44 : 42;
-      ctx.font = `600 ${streamFontSize}px Inter, "Noto Sans Thai", "Noto Sans KR", sans-serif`;
-      const streamW = ctx.measureText(streamText).width;
+        roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 999);
+        ctx.fillStyle = hexToRgba(state.colors.title, 0.08);
+        ctx.fill();
+
+        drawPlatformIcon(ctx, state.platform, badgeX + badgePadX + iconR, badgeY + badgeH / 2, iconR, state.colors.accent);
+
+        ctx.fillStyle = hexToRgba(state.colors.title, 0.85);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(labelText, badgeX + badgePadX + iconR * 2 + 10, badgeY + badgeH / 2 + 1);
+      }
+
+      const hasTopDecor = isBanner && (state.showMilestone || state.showPlatformBadge);
+      const rowCenterY = hasTopDecor ? centerY + 18 : centerY;
+
+      // 4. Right Side: Stream / Play Count
+      const rawCount = state.streamCount.trim() || '0';
+      const suffixWord = state.showSuffix ? (isYT ? ' plays' : ' streams') : '';
+      const streamDisplay = rawCount + suffixWord;
+
+      const streamFontSize = isBanner ? 42 : 40;
+      ctx.font = `600 ${streamFontSize}px "Plus Jakarta Sans", Inter, "Noto Sans Thai", sans-serif`;
+      const streamW = ctx.measureText(streamDisplay).width;
       const rightEdge = W - padX;
 
       ctx.fillStyle = state.colors.stream;
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(streamText, rightEdge, rowCenterY);
+      ctx.fillText(streamDisplay, rightEdge, rowCenterY);
 
       // 5. Left Element (Play Icon / Track Number / Cover Art / None)
       let textStartX = padX;
 
       if (state.leftElement === 'play') {
-        const iconSize = isBanner ? 34 : 34;
-        const triX = padX;
-        const triY = rowCenterY;
-
-        ctx.fillStyle = state.colors.accent;
-        ctx.beginPath();
-        ctx.moveTo(triX, triY - iconSize / 2);
-        ctx.lineTo(triX + iconSize * 0.85, triY);
-        ctx.lineTo(triX, triY + iconSize / 2);
-        ctx.closePath();
-        ctx.fill();
-
-        textStartX = padX + 68;
+        if (isYT) {
+          // YouTube Music circular play icon
+          const r = 24;
+          const cx = padX + r;
+          const cy = rowCenterY;
+          drawPlatformIcon(ctx, 'ytmusic', cx, cy, r, state.colors.accent);
+          textStartX = padX + r * 2 + 28;
+        } else {
+          // Spotify classic triangle play icon
+          const iconSize = 34;
+          const triX = padX;
+          const triY = rowCenterY;
+          ctx.fillStyle = state.colors.accent;
+          ctx.beginPath();
+          ctx.moveTo(triX, triY - iconSize / 2);
+          ctx.lineTo(triX + iconSize * 0.85, triY);
+          ctx.lineTo(triX, triY + iconSize / 2);
+          ctx.closePath();
+          ctx.fill();
+          textStartX = padX + 68;
+        }
       } else if (state.leftElement === 'number') {
         const numText = state.trackNumber.trim() || '1';
-        ctx.font = `600 38px Inter, "Noto Sans Thai", "Noto Sans KR", sans-serif`;
+        ctx.font = `600 38px "Plus Jakarta Sans", Inter, sans-serif`;
         ctx.fillStyle = state.colors.accent;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(numText, padX + 18, rowCenterY);
-
         textStartX = padX + 68;
       } else if (state.leftElement === 'cover') {
         const coverSize = isBanner ? 116 : 124;
@@ -934,7 +1214,6 @@
         ctx.clip();
 
         if (state.coverImage) {
-          // Center-crop cover image
           const img = state.coverImage;
           const imgRatio = img.width / img.height;
           let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -947,7 +1226,6 @@
           }
           ctx.drawImage(img, sx, sy, sw, sh, coverX, coverY, coverSize, coverSize);
         } else {
-          // Stylish placeholder cover
           ctx.fillStyle = hexToRgba(state.colors.accent, 0.25);
           ctx.fillRect(coverX, coverY, coverSize, coverSize);
           ctx.fillStyle = state.colors.accent;
@@ -962,19 +1240,19 @@
       }
 
       // 6. Song Title & Artist Name
-      const gapBetweenTitleAndStream = 44;
+      const gapBetweenTitleAndStream = 40;
       const maxTitleWidth = Math.max(120, rightEdge - streamW - gapBetweenTitleAndStream - textStartX);
 
       const titleFontSize = isBanner ? 48 : 46;
-      const artistFontSize = isBanner ? 34 : 32;
+      const artistFontSize = isBanner ? 33 : 32;
       const lineGap = 14;
 
       const titleY = rowCenterY - (artistFontSize / 2 + lineGap / 2);
       const artistY = rowCenterY + (titleFontSize / 2 + lineGap / 2) - 4;
 
-      // Draw Song Title
+      // Song Title
       const rawTitle = state.songTitle.trim() || 'Song Title';
-      ctx.font = `700 ${titleFontSize}px Inter, "Noto Sans KR", "Noto Sans Thai", sans-serif`;
+      ctx.font = `700 ${titleFontSize}px "Plus Jakarta Sans", Inter, "Noto Sans KR", "Noto Sans Thai", sans-serif`;
       const fittedTitle = fitTextWithEllipsis(ctx, rawTitle, maxTitleWidth);
 
       ctx.fillStyle = state.colors.title;
@@ -982,7 +1260,7 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(fittedTitle, textStartX, titleY);
 
-      // Draw Explicit Badge + Artist Name
+      // Explicit Badge + Artist Name
       let artistStartX = textStartX;
       if (state.explicit) {
         const badgeSize = 28;
@@ -1001,7 +1279,7 @@
       }
 
       const rawArtist = state.artist.trim() || 'TEN';
-      ctx.font = `500 ${artistFontSize}px Inter, "Noto Sans KR", "Noto Sans Thai", sans-serif`;
+      ctx.font = `500 ${artistFontSize}px "Plus Jakarta Sans", Inter, "Noto Sans KR", "Noto Sans Thai", sans-serif`;
       const maxArtistWidth = Math.max(80, rightEdge - streamW - gapBetweenTitleAndStream - artistStartX);
       const fittedArtist = fitTextWithEllipsis(ctx, rawArtist, maxArtistWidth);
 
@@ -1013,11 +1291,11 @@
       // 7. Subtle Fanbase Watermark
       if (state.showWatermark && state.watermarkText.trim()) {
         const wmText = state.watermarkText.trim();
-        ctx.font = '600 20px Inter, "Noto Sans Thai", sans-serif';
-        ctx.fillStyle = hexToRgba(state.colors.artist, 0.55);
+        ctx.font = '600 20px "Plus Jakarta Sans", Inter, "Noto Sans Thai", sans-serif';
+        ctx.fillStyle = hexToRgba(state.colors.artist, 0.6);
         ctx.textAlign = 'right';
         ctx.textBaseline = 'bottom';
-        const wmY = isBanner ? H - 20 : H - 36;
+        const wmY = isBanner ? H - 18 : H - 36;
         const wmX = isBanner ? W - 36 : W - 48;
         ctx.fillText(wmText, wmX, wmY);
       }
@@ -1031,7 +1309,8 @@
     function updateCaption() {
       const song = state.songTitle.trim() || 'Sweet As Sin';
       const streamFormatted = state.streamCount.trim() || '0';
-      const num = parseStreamNumber(streamFormatted);
+      const num = parseStreamValue(streamFormatted);
+      const isYT = state.platform === 'ytmusic';
 
       let enMilestone = '';
       let thMilestone = '';
@@ -1050,13 +1329,16 @@
       }
 
       const tagSong = sanitizeForHashtag(song);
-      const linkLine = state.spotifyLink.trim() ? `\n🎵 ${state.spotifyLink.trim()}` : '';
+      const platformName = isYT ? 'YouTube Music' : 'Spotify';
+      const unitLower = isYT ? 'plays' : 'streams';
+      const unitTitle = isYT ? 'Plays' : 'Streams';
+      const linkLine = state.trackLink.trim() ? `\n🎵 ${state.trackLink.trim()}` : '';
 
-      const caption = `Congratulations! #TEN_${tagSong} has over ${enMilestone} streams on Spotify 🎉
+      const caption = `Congratulations! #TEN_${tagSong} has over ${enMilestone} ${unitLower} on ${platformName} 🎉
 
-เพลง ${song} ของเตนล์ มียอดสตรีมบน Spotify มากกว่า ${thMilestone}แล้วค่ะ
+เพลง ${song} ของเตนล์ มียอดสตรีมบน ${platformName} มากกว่า ${thMilestone}แล้วค่ะ
 
-🐱 ${streamFormatted} Streams${linkLine}
+🐱 ${streamFormatted} ${unitTitle}${linkLine}
 
 #TEN #เตนล์ #TENLEE @TEN_offcl`;
 
@@ -1070,8 +1352,9 @@
       try {
         const link = document.createElement('a');
         const cleanSong = sanitizeFilename(state.songTitle);
-        const cleanStreams = state.streamCount.replace(/[^\d]/g, '') || '0';
-        link.download = `TEN_${cleanSong}_${cleanStreams}.png`;
+        const platformTag = state.platform === 'ytmusic' ? 'YTMusic' : 'Spotify';
+        const cleanCount = state.streamCount.replace(/[^a-zA-Z0-9.]/g, '') || '0';
+        link.download = `TEN_${cleanSong}_${platformTag}_${cleanCount}.png`;
         link.href = canvas.toDataURL('image/png', 1.0);
         document.body.appendChild(link);
         link.click();
@@ -1125,6 +1408,20 @@
     // =========================================================================
     // 9. EVENT LISTENERS
     // =========================================================================
+    platformBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextPlatform = btn.dataset.platform;
+        if (nextPlatform === state.platform) return;
+        state.platform = nextPlatform;
+        // Default suffix ON for YouTube Music, OFF for Spotify
+        state.showSuffix = nextPlatform === 'ytmusic';
+        suffixToggle.checked = state.showSuffix;
+        updatePlatformUI();
+        drawCanvas();
+        updateCaption();
+      });
+    });
+
     toggleCustomColorsBtn.addEventListener('click', () => {
       customColorsPanel.classList.toggle('hidden');
       toggleCustomColorsBtn.textContent = customColorsPanel.classList.contains('hidden')
@@ -1134,8 +1431,14 @@
 
     songTitleInput.addEventListener('input', (e) => {
       state.songTitle = e.target.value;
+      renderSongChips();
       drawCanvas();
       updateCaption();
+    });
+
+    songSearchInput.addEventListener('input', (e) => {
+      state.songSearch = e.target.value;
+      renderSongChips();
     });
 
     artistInput.addEventListener('input', (e) => {
@@ -1146,7 +1449,7 @@
     streamInput.addEventListener('input', (e) => {
       let val = e.target.value;
       if (state.autoComma) {
-        val = formatNumberWithCommas(val);
+        val = formatStreamInput(val);
         e.target.value = val;
       }
       state.streamCount = val;
@@ -1157,7 +1460,7 @@
     autoCommaToggle.addEventListener('change', (e) => {
       state.autoComma = e.target.checked;
       if (state.autoComma) {
-        const formatted = formatNumberWithCommas(streamInput.value);
+        const formatted = formatStreamInput(streamInput.value);
         streamInput.value = formatted;
         state.streamCount = formatted;
         drawCanvas();
@@ -1223,6 +1526,16 @@
       drawCanvas();
     });
 
+    platformBadgeToggle.addEventListener('change', (e) => {
+      state.showPlatformBadge = e.target.checked;
+      drawCanvas();
+    });
+
+    suffixToggle.addEventListener('change', (e) => {
+      state.showSuffix = e.target.checked;
+      drawCanvas();
+    });
+
     milestoneToggle.addEventListener('change', (e) => {
       state.showMilestone = e.target.checked;
       milestoneCustomInput.classList.toggle('hidden', !state.showMilestone);
@@ -1245,8 +1558,8 @@
       drawCanvas();
     });
 
-    spotifyLinkInput.addEventListener('input', (e) => {
-      state.spotifyLink = e.target.value;
+    trackLinkInput.addEventListener('input', (e) => {
+      state.trackLink = e.target.value;
       updateCaption();
     });
 
@@ -1258,13 +1571,11 @@
     // 10. INITIALIZATION
     // =========================================================================
     function init() {
-      renderPresets();
-      renderCustomColorRows();
+      updatePlatformUI();
       renderSongChips();
       updateButtonStates();
       updateCaption();
 
-      // Ensure web fonts are loaded before drawing final crisp canvas
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
           drawCanvas();
