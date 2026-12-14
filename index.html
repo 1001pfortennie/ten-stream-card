@@ -265,7 +265,16 @@
                 placeholder="9,002,581"
                 class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-charcoal text-sm font-semibold text-ink tabular-nums transition"
               />
-              <p id="ytStreamHint" class="hidden mt-1 text-[11px] text-zinc-400">พิมพ์แบบย่อได้ เช่น 9.1M หรือ 420K</p>
+              <p id="ytStreamHint" class="hidden mt-1 text-[11px] text-zinc-400">พิมพ์ยอดย่อได้ เช่น 100K, 500K, 7.7M, 18M</p>
+              <!-- Quick-pick plays for YT Music (100K & Million milestones) -->
+              <div id="ytmQuickPlays" class="hidden mt-1.5 flex flex-wrap gap-1">
+                <button type="button" data-quickplay="100K" class="ytm-quick-btn px-2 py-0.5 rounded bg-[#F1F1EE] hover:bg-[#E5E5E0] text-[11px] font-medium text-zinc-700 border border-line cursor-pointer transition">100K</button>
+                <button type="button" data-quickplay="200K" class="ytm-quick-btn px-2 py-0.5 rounded bg-[#F1F1EE] hover:bg-[#E5E5E0] text-[11px] font-medium text-zinc-700 border border-line cursor-pointer transition">200K</button>
+                <button type="button" data-quickplay="500K" class="ytm-quick-btn px-2 py-0.5 rounded bg-[#F1F1EE] hover:bg-[#E5E5E0] text-[11px] font-medium text-zinc-700 border border-line cursor-pointer transition">500K</button>
+                <button type="button" data-quickplay="1M" class="ytm-quick-btn px-2 py-0.5 rounded bg-[#F1F1EE] hover:bg-[#E5E5E0] text-[11px] font-medium text-zinc-700 border border-line cursor-pointer transition">1M</button>
+                <button type="button" data-quickplay="5M" class="ytm-quick-btn px-2 py-0.5 rounded bg-[#F1F1EE] hover:bg-[#E5E5E0] text-[11px] font-medium text-zinc-700 border border-line cursor-pointer transition">5M</button>
+                <button type="button" data-quickplay="10M" class="ytm-quick-btn px-2 py-0.5 rounded bg-[#F1F1EE] hover:bg-[#E5E5E0] text-[11px] font-medium text-zinc-700 border border-line cursor-pointer transition">10M</button>
+              </div>
             </div>
           </div>
 
@@ -412,6 +421,16 @@
               </div>
             </div>
 
+            <!-- YT Music Row Style (Right Side) -->
+            <div id="ytmRightStyleBox" class="hidden">
+              <label class="block text-xs font-medium text-zinc-600 mb-1.5">รูปแบบแถว YouTube Music</label>
+              <div class="grid grid-cols-3 gap-1.5" id="ytmRightStyleGroup">
+                <button type="button" data-ytmright="dots" class="ytmright-btn py-2 px-2 rounded-lg text-xs font-medium border transition cursor-pointer">สไตล์แอป (⋮)</button>
+                <button type="button" data-ytmright="count" class="ytmright-btn py-2 px-2 rounded-lg text-xs font-medium border transition cursor-pointer">ตัวเลขขวา</button>
+                <button type="button" data-ytmright="none" class="ytmright-btn py-2 px-2 rounded-lg text-xs font-medium border transition cursor-pointer">คลีน (ไม่มี ⋮)</button>
+              </div>
+            </div>
+
             <!-- Checkboxes -->
             <div class="pt-3 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-2">
               <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none py-1">
@@ -422,6 +441,11 @@
               <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none py-1">
                 <input id="milestoneToggle" type="checkbox" class="w-4 h-4 accent-charcoal rounded" />
                 <span id="milestoneToggleLabel">ป้าย Milestone (9M STREAMS)</span>
+              </label>
+
+              <label id="ytmCheckRow" class="hidden flex items-center gap-2 text-xs text-ink cursor-pointer select-none py-1">
+                <input id="ytmCheckToggle" type="checkbox" checked class="w-4 h-4 accent-charcoal rounded" />
+                <span>ไอคอนติ๊กถูกหน้าชื่อศิลปิน (✓)</span>
               </label>
 
               <label id="ytSuffixRow" class="hidden flex items-center gap-2 text-xs text-ink cursor-pointer select-none py-1">
@@ -694,8 +718,13 @@
       songSearch: '',
       artist: 'TEN',
       streamCount: '9,002,581',
+      ytmPlays: '18M',
       autoComma: true,
       leftElement: 'play', // 'play' | 'none' | 'number' | 'cover'
+      spotifyLeftElement: 'play',
+      ytmLeftElement: 'cover',
+      ytmRightStyle: 'dots', // 'dots' | 'count' | 'none'
+      ytmShowCheck: true,
       trackNumber: '1',
       coverImage: null,
       layout: 'banner', // 'banner' | 'card' | 'square'
@@ -756,6 +785,8 @@
     const streamInput = document.getElementById('streamInput');
     const autoCommaToggle = document.getElementById('autoCommaToggle');
     const ytStreamHint = document.getElementById('ytStreamHint');
+    const ytmQuickPlays = document.getElementById('ytmQuickPlays');
+    const ytmQuickBtns = document.querySelectorAll('.ytm-quick-btn');
 
     const ytAudioStatsFields = document.getElementById('ytAudioStatsFields');
     const ytFullViewsInput = document.getElementById('ytFullViewsInput');
@@ -778,6 +809,10 @@
     const milestoneToggle = document.getElementById('milestoneToggle');
     const milestoneToggleLabel = document.getElementById('milestoneToggleLabel');
     const milestoneCustomInput = document.getElementById('milestoneCustomInput');
+    const ytmRightStyleBox = document.getElementById('ytmRightStyleBox');
+    const ytmRightBtns = document.querySelectorAll('.ytmright-btn');
+    const ytmCheckRow = document.getElementById('ytmCheckRow');
+    const ytmCheckToggle = document.getElementById('ytmCheckToggle');
     const ytSuffixRow = document.getElementById('ytSuffixRow');
     const suffixToggle = document.getElementById('suffixToggle');
     const ytLabelRow = document.getElementById('ytLabelRow');
@@ -850,17 +885,17 @@
         return (Number.isInteger(v) ? v : v.toFixed(1).replace(/\.0$/, '')) + 'B';
       }
       if (num >= 1_000_000) {
-        return Math.floor(num / 1_000_000) + 'M';
-      }
-      if (num >= 1_000) {
-        return Math.floor(num / 1_000) + 'K';
-      }
-      return String(num || 0);
+    function getActiveCountStr() {
+      return state.platform === 'ytmusic' ? state.ytmPlays : state.streamCount;
     }
 
     function getAutoMilestoneText() {
-      const num = parseCountNumber(state.streamCount);
+      const raw = getActiveCountStr().trim();
+      const num = parseCountNumber(raw);
       const unit = state.platform === 'ytmusic' ? 'PLAYS' : 'STREAMS';
+      if (state.platform === 'ytmusic' && /^[\d.]+\s*[kmbKMB]$/.test(raw)) {
+        return `${raw.replace(/\s+/g, '').toUpperCase()} ${unit}`;
+      }
       if (num >= 1_000_000) return `${Math.floor(num / 1_000_000)}M ${unit}`;
       if (num >= 1_000) return `${Math.floor(num / 1_000)}K ${unit}`;
       return state.platform === 'ytmusic' ? 'YOUTUBE MUSIC' : 'SPOTIFY STREAMS';
@@ -926,6 +961,8 @@
           // Auto-switch left icon to Album Cover when in Spotify / YT Music
           if (state.platform === 'spotify' || state.platform === 'ytmusic') {
             state.leftElement = 'cover';
+            if (state.platform === 'spotify') state.spotifyLeftElement = 'cover';
+            if (state.platform === 'ytmusic') state.ytmLeftElement = 'cover';
             updateOptionButtons();
           }
           drawCanvas();
@@ -973,11 +1010,24 @@
 
       // YT Music specific toggles
       ytStreamHint.classList.toggle('hidden', !isYTM);
+      ytmQuickPlays.classList.toggle('hidden', !isYTM);
+      ytmRightStyleBox.classList.toggle('hidden', !isYTM);
+      ytmCheckRow.classList.toggle('hidden', !isYTM);
       ytSuffixRow.classList.toggle('hidden', !isYTM);
       ytLabelRow.classList.toggle('hidden', !isYTM);
 
+      if (isYTM) {
+        state.leftElement = state.ytmLeftElement;
+        streamInput.value = state.ytmPlays;
+        streamInput.placeholder = '18M หรือ 100K';
+      } else if (isSpotify) {
+        state.leftElement = state.spotifyLeftElement;
+        streamInput.value = state.streamCount;
+        streamInput.placeholder = '9,002,581';
+      }
+
       streamInputLabel.textContent = isYTM ? 'ยอดเล่น (Plays)' : 'ยอดสตรีม (Streams)';
-      milestoneToggleLabel.textContent = isYTM ? 'ป้าย Milestone (9M PLAYS)' : 'ป้าย Milestone (9M STREAMS)';
+      milestoneToggleLabel.textContent = isYTM ? 'ป้าย Milestone (18M PLAYS)' : 'ป้าย Milestone (9M STREAMS)';
 
       if (isSpotify) {
         trackLinkLabel.textContent = 'ลิงก์ Spotify (ไม่บังคับ)';
@@ -1129,6 +1179,15 @@
         }`;
       });
 
+      ytmRightBtns.forEach((btn) => {
+        const active = btn.dataset.ytmright === state.ytmRightStyle;
+        btn.className = `ytmright-btn py-2 px-2 rounded-lg text-xs font-medium border transition cursor-pointer ${
+          active
+            ? 'bg-charcoal text-white border-charcoal'
+            : 'bg-white text-zinc-700 border-line hover:border-zinc-400'
+        }`;
+      });
+
       ytRightBtns.forEach((btn) => {
         const active = btn.dataset.ytright === state.ytRightIcon;
         btn.className = `ytright-btn py-2 px-2 rounded-lg text-xs font-medium border transition cursor-pointer ${
@@ -1168,6 +1227,38 @@
       ctx.lineTo(cx - tri * 0.42, cy + tri * 0.65);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
+    }
+
+    function drawYTMusicCheckIcon(ctx, cx, cy, r, fillColor, checkColor) {
+      ctx.save();
+      ctx.fillStyle = fillColor;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = checkColor;
+      ctx.lineWidth = Math.max(2.4, r * 0.22);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.42, cy + r * 0.02);
+      ctx.lineTo(cx - r * 0.1, cy + r * 0.34);
+      ctx.lineTo(cx + r * 0.46, cy - r * 0.3);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawYTMusicDotsIcon(ctx, cx, cy, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      const dotR = 4.2;
+      const step = 15;
+      [-step, 0, step].forEach((dy) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy + dy, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      });
       ctx.restore();
     }
 
@@ -1291,19 +1382,28 @@
 
       const hasTopDecor = isBanner && (state.showMilestone || (isYTM && state.showPlatformBadge));
       const rowCenterY = hasTopDecor ? centerY + 16 : centerY;
+      const isYtmInline = isYTM && state.ytmRightStyle !== 'count';
 
-      // 4. Right Side: Stream / Play Count
-      const rawCount = state.streamCount.trim() || '0';
+      // 4. Right Side: Stream Count (Spotify / YT Music count-right) OR Three Vertical Dots (YT Music app style)
+      const rawCount = getActiveCountStr().trim() || '0';
       const countText = isYTM && state.showSuffix ? `${rawCount} plays` : rawCount;
-      const countFontSize = isBanner ? 42 : 40;
-      ctx.font = `600 ${countFontSize}px ${FONT_STACK}`;
-      const countW = ctx.measureText(countText).width;
       const rightEdge = W - padX;
+      let rightReservedW = 0;
 
-      ctx.fillStyle = state.colors.count;
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(countText, rightEdge, rowCenterY);
+      if (isYtmInline) {
+        if (state.ytmRightStyle === 'dots') {
+          drawYTMusicDotsIcon(ctx, rightEdge - 10, rowCenterY, hexToRgba(state.colors.icon, 0.85));
+          rightReservedW = 54;
+        }
+      } else {
+        const countFontSize = isBanner ? 42 : 40;
+        ctx.font = `600 ${countFontSize}px ${FONT_STACK}`;
+        rightReservedW = ctx.measureText(countText).width + 36;
+        ctx.fillStyle = state.colors.count;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(countText, rightEdge, rowCenterY);
+      }
 
       // 5. Left Element
       let textStartX = padX;
@@ -1331,7 +1431,7 @@
         ctx.fillText(state.trackNumber.trim() || '1', padX + 16, rowCenterY);
         textStartX = padX + 64;
       } else if (state.leftElement === 'cover') {
-        const size = isBanner ? 116 : 124;
+        const size = isYTM ? (isBanner ? 142 : 146) : (isBanner ? 116 : 124);
         const cx = padX;
         const cy = rowCenterY - size / 2;
 
@@ -1364,9 +1464,8 @@
         textStartX = padX + size + 32;
       }
 
-      // 6. Song Title & Artist
-      const gap = 36;
-      const maxTitleW = Math.max(120, rightEdge - countW - gap - textStartX);
+      // 6. Song Title & Artist (with inline plays for YT Music app style)
+      const maxTitleW = Math.max(120, rightEdge - rightReservedW - textStartX);
       const titleSize = isBanner ? 48 : 46;
       const artistSize = isBanner ? 32 : 31;
       const lineGap = 14;
@@ -1381,10 +1480,18 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(fitTextWithEllipsis(ctx, rawTitle, maxTitleW), textStartX, titleY);
 
-      let artistX = textStartX;
+      let subX = textStartX;
+
+      // Authentic YT Music circular check icon before artist name
+      if (isYTM && state.ytmShowCheck) {
+        const checkR = 14;
+        drawYTMusicCheckIcon(ctx, subX + checkR, artistY, checkR, state.colors.sub, state.colors.bg);
+        subX += checkR * 2 + 12;
+      }
+
       if (state.explicit) {
         const bSize = 26;
-        roundRectPath(ctx, artistX, artistY - bSize / 2, bSize, bSize, 4);
+        roundRectPath(ctx, subX, artistY - bSize / 2, bSize, bSize, 4);
         ctx.fillStyle = state.colors.sub;
         ctx.fill();
 
@@ -1392,17 +1499,46 @@
         ctx.font = `800 17px ${FONT_STACK}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('E', artistX + bSize / 2, artistY + 1);
-        artistX += bSize + 10;
+        ctx.fillText('E', subX + bSize / 2, artistY + 1);
+        subX += bSize + 10;
       }
 
       const rawArtist = state.artist.trim() || 'TEN';
-      ctx.font = `500 ${artistSize}px ${FONT_STACK}`;
-      const maxArtistW = Math.max(80, rightEdge - countW - gap - artistX);
-      ctx.fillStyle = state.colors.sub;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(fitTextWithEllipsis(ctx, rawArtist, maxArtistW), artistX, artistY);
+      const maxSubW = Math.max(80, rightEdge - rightReservedW - subX);
+
+      if (isYtmInline) {
+        // YT Music authentic inline format: "TEN • 18M plays"
+        const prefix = `${rawArtist} • `;
+        ctx.font = `500 ${artistSize}px ${FONT_STACK}`;
+        const prefixW = ctx.measureText(prefix).width;
+
+        ctx.font = `600 ${artistSize}px ${FONT_STACK}`;
+        const playsW = ctx.measureText(countText).width;
+
+        if (prefixW + playsW <= maxSubW) {
+          ctx.font = `500 ${artistSize}px ${FONT_STACK}`;
+          ctx.fillStyle = state.colors.sub;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(prefix, subX, artistY);
+
+          ctx.font = `600 ${artistSize}px ${FONT_STACK}`;
+          ctx.fillStyle = state.colors.count;
+          ctx.fillText(countText, subX + prefixW, artistY);
+        } else {
+          ctx.font = `500 ${artistSize}px ${FONT_STACK}`;
+          ctx.fillStyle = state.colors.sub;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(fitTextWithEllipsis(ctx, `${prefix}${countText}`, maxSubW), subX, artistY);
+        }
+      } else {
+        ctx.font = `500 ${artistSize}px ${FONT_STACK}`;
+        ctx.fillStyle = state.colors.sub;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fitTextWithEllipsis(ctx, rawArtist, maxSubW), subX, artistY);
+      }
 
       // 7. Watermark
       if (state.showWatermark && state.watermarkText.trim()) {
@@ -1809,28 +1945,28 @@
 
 #TEN_${tagSong} ${typeLabel} surpasses over ${mText} views on YouTube 🎉
 
-📈 ${fullViews} views${linkLine}
-
-Don’t forget to like, comment, share, and subscribe!
-
-#TEN #เตนล์ #李永钦 #텐 #テン #TENLEE @TEN_offcl`;
-        return;
-      }
-
-      const countStr = state.streamCount.trim() || '0';
+      const countStr = getActiveCountStr().trim() || '0';
       const num = parseCountNumber(countStr);
       const isYTM = state.platform === 'ytmusic';
 
       let enM = countStr;
       let thM = `${countStr} ครั้ง`;
       if (num >= 1_000_000) {
-        const m = Math.floor(num / 1_000_000);
-        enM = `${m} million`;
-        thM = `${m} ล้านครั้ง`;
+        const exactM = num / 1_000_000;
+        const mDisplay = isYTM && !Number.isInteger(exactM)
+          ? Number(exactM.toFixed(1)).toString()
+          : String(Math.floor(exactM));
+        enM = `${mDisplay} million`;
+        thM = `${mDisplay} ล้านครั้ง`;
+      } else if (num >= 100_000 && num % 100_000 === 0) {
+        const k = Math.floor(num / 1_000);
+        const saen = num / 100_000;
+        enM = `${k}K`;
+        thM = `${saen} แสนครั้ง`;
       } else if (num >= 1_000) {
         const k = Math.floor(num / 1_000);
         enM = `${k}K`;
-        thM = `${k},000 ครั้ง`;
+        thM = `${num.toLocaleString('en-US')} ครั้ง`;
       }
 
       const platformName = isYTM ? 'YouTube Music' : 'Spotify';
@@ -2003,9 +2139,23 @@ Don’t forget to like, comment, share, and subscribe!
         val = formatWithCommas(val);
         e.target.value = val;
       }
-      state.streamCount = val;
+      if (state.platform === 'ytmusic') {
+        state.ytmPlays = val;
+      } else {
+        state.streamCount = val;
+      }
       drawCanvas();
       updateCaption();
+    });
+
+    ytmQuickBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.quickplay;
+        state.ytmPlays = val;
+        streamInput.value = val;
+        drawCanvas();
+        updateCaption();
+      });
     });
 
     autoCommaToggle.addEventListener('change', (e) => {
@@ -2013,7 +2163,11 @@ Don’t forget to like, comment, share, and subscribe!
       if (state.autoComma) {
         const formatted = formatWithCommas(streamInput.value);
         streamInput.value = formatted;
-        state.streamCount = formatted;
+        if (state.platform === 'ytmusic') {
+          state.ytmPlays = formatted;
+        } else {
+          state.streamCount = formatted;
+        }
         drawCanvas();
         updateCaption();
       }
@@ -2083,9 +2237,24 @@ Don’t forget to like, comment, share, and subscribe!
     leftBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.leftElement = btn.dataset.left;
+        if (state.platform === 'spotify') state.spotifyLeftElement = state.leftElement;
+        if (state.platform === 'ytmusic') state.ytmLeftElement = state.leftElement;
         updateOptionButtons();
         drawCanvas();
       });
+    });
+
+    ytmRightBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.ytmRightStyle = btn.dataset.ytmright;
+        updateOptionButtons();
+        drawCanvas();
+      });
+    });
+
+    ytmCheckToggle.addEventListener('change', (e) => {
+      state.ytmShowCheck = e.target.checked;
+      drawCanvas();
     });
 
     trackNumberInput.addEventListener('input', (e) => {
