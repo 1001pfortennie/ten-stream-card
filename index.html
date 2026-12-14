@@ -113,19 +113,21 @@
       <!-- Left: Title & Handle -->
       <div class="flex items-baseline gap-2.5">
         <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink">TEN Stream Card</h1>
-        <span class="text-xs font-medium text-zinc-500">@tenlee_team</span>
+        <span class="text-xs text-zinc-500 font-medium">@tenlee_team</span>
       </div>
-
-      <!-- Right: 3-Platform Segmented Control -->
-      <div id="platformSwitcher" class="inline-flex items-center p-1 rounded-lg bg-[#F1F1EE] border border-line">
-        <button type="button" data-platform="spotify" class="platform-btn px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+      <!-- Right: 4-Platform Segmented Control -->
+      <div id="platformSwitcher" class="inline-flex flex-wrap items-center p-1 rounded-lg bg-[#F1F1EE] border border-line">
+        <button type="button" data-platform="spotify" class="platform-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
           Spotify
         </button>
-        <button type="button" data-platform="ytmusic" class="platform-btn px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
-          YouTube Music
+        <button type="button" data-platform="ytmusic" class="platform-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+          YT Music
         </button>
-        <button type="button" data-platform="ytaudio" class="platform-btn px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
-          YouTube Audio
+        <button type="button" data-platform="ytaudio" class="platform-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+          YT Audio
+        </button>
+        <button type="button" data-platform="ytmv" class="platform-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
+          YT MV
         </button>
       </div>
     </div>
@@ -161,10 +163,10 @@
           </div>
         </div>
 
-        <!-- 2. Album Cover Upload (Works for all 3 modes) -->
+        <!-- 2. Album Cover / MV Thumbnail Upload (Works for all 4 modes) -->
         <div class="bg-white rounded-xl border border-line p-4 sm:p-5">
           <div class="flex items-center justify-between mb-2.5">
-            <h2 class="text-sm font-semibold text-ink">รูปหน้าปกอัลบั้ม</h2>
+            <h2 id="coverSectionTitle" class="text-sm font-semibold text-ink">รูปหน้าปกอัลบั้ม / ปก MV</h2>
             <span class="text-[11px] text-zinc-400">คลิก / ลากวาง / Ctrl+V</span>
           </div>
 
@@ -178,7 +180,7 @@
               </div>
               <div class="min-w-0">
                 <p id="coverFileName" class="text-xs font-medium text-ink truncate">ยังไม่ได้เลือกรูปปก</p>
-                <p id="coverHelperText" class="text-[11px] text-zinc-500">ใช้ได้ทั้งแถบสตรีมและการ์ด YouTube Audio</p>
+                <p id="coverHelperText" class="text-[11px] text-zinc-500">แนะนำ 1:1 (จัตุรัส)</p>
               </div>
             </div>
 
@@ -204,7 +206,12 @@
 
           <!-- Song Title -->
           <div>
-            <label for="songTitleInput" class="block text-xs font-medium text-zinc-600 mb-1.5">ชื่อเพลง</label>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="songTitleInput" class="block text-xs font-medium text-zinc-600">ชื่อเพลง</label>
+              <button id="formatMvTitleBtn" type="button" class="hidden text-[11px] font-medium text-zinc-500 hover:text-ink underline underline-offset-2 cursor-pointer">
+                จัดรูปแบบ TEN 텐 'Song' MV
+              </button>
+            </div>
             <input
               id="songTitleInput"
               type="text"
@@ -245,10 +252,10 @@
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label id="streamInputLabel" for="streamInput" class="text-xs font-medium text-zinc-600">ยอดสตรีม</label>
-                <label class="inline-flex items-center gap-1 cursor-pointer select-none">
+                <label id="streamInputLabel" for="streamInput" class="text-xs font-medium text-zinc-600">ยอดสตรีม (Streams)</label>
+                <label class="flex items-center gap-1 text-[11px] text-zinc-500 cursor-pointer select-none">
                   <input id="autoCommaToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-charcoal rounded" />
-                  <span class="text-[11px] text-zinc-500">ลูกน้ำอัตโนมัติ</span>
+                  <span>ใส่ลูกน้ำ</span>
                 </label>
               </div>
               <input
@@ -258,11 +265,11 @@
                 placeholder="9,002,581"
                 class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-charcoal text-sm font-semibold text-ink tabular-nums transition"
               />
-              <p id="ytStreamHint" class="hidden mt-1 text-[11px] text-zinc-400">ใส่ได้ทั้งเลขเต็มหรือแบบย่อ เช่น 9.1M</p>
+              <p id="ytStreamHint" class="hidden mt-1 text-[11px] text-zinc-400">พิมพ์แบบย่อได้ เช่น 9.1M หรือ 420K</p>
             </div>
           </div>
 
-          <!-- Fields for YouTube Audio -->
+          <!-- Fields for YouTube Audio & YouTube MV -->
           <div id="ytAudioStatsFields" class="hidden space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -279,7 +286,7 @@
                 <div class="flex items-center justify-between mb-1.5">
                   <label for="ytCardViewsInput" class="text-xs font-medium text-zinc-600">ยอดวิวบนการ์ด</label>
                   <button id="autoAbbrViewsBtn" type="button" class="text-[11px] text-zinc-500 hover:text-ink underline cursor-pointer">
-                    ย่ออัตโนมัติ
+                    ย่อตัวเลขลงการ์ด
                   </button>
                 </div>
                 <input
@@ -323,6 +330,36 @@
                   class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-charcoal text-sm font-medium text-ink transition"
                 />
               </div>
+            </div>
+
+            <!-- Extra fields for YouTube MV only -->
+            <div id="ytMvExtraFields" class="hidden pt-2 border-t border-line space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="ytMvChannelInput" class="block text-xs font-medium text-zinc-600 mb-1">ชื่อช่อง (ไม่บังคับ)</label>
+                  <input
+                    id="ytMvChannelInput"
+                    type="text"
+                    value="SMTOWN"
+                    placeholder="SMTOWN หรือ TEN"
+                    class="w-full px-3 py-1.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-charcoal text-xs font-medium text-ink transition"
+                  />
+                </div>
+                <div>
+                  <label for="ytMvDurationInput" class="block text-xs font-medium text-zinc-600 mb-1">ความยาว MV (ไม่บังคับ)</label>
+                  <input
+                    id="ytMvDurationInput"
+                    type="text"
+                    value="03:18"
+                    placeholder="03:18 (เว้นว่างเพื่อซ่อน)"
+                    class="w-full px-3 py-1.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-charcoal text-xs font-semibold text-ink tabular-nums transition"
+                  />
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none pt-0.5">
+                <input id="ytMvProgressToggle" type="checkbox" checked class="w-4 h-4 accent-charcoal rounded" />
+                <span>แถบเวลาสีแดงใต้ปก MV</span>
+              </label>
             </div>
           </div>
         </div>
@@ -398,16 +435,15 @@
               </label>
             </div>
 
-            <!-- Optional Custom Milestone Text -->
             <input
               id="milestoneCustomInput"
               type="text"
-              placeholder="ข้อความ Milestone (ปล่อยว่างเพื่อคำนวณอัตโนมัติ)"
+              placeholder="ข้อความ Milestone เอง (เว้นว่างเพื่อคำนวณอัตโนมัติ)"
               class="hidden w-full px-3 py-1.5 rounded-lg bg-white border border-zinc-300 text-xs text-ink focus:outline-none focus:border-charcoal"
             />
           </div>
 
-          <!-- Options for YouTube Audio -->
+          <!-- Options for YouTube Audio & YouTube MV -->
           <div id="ytAudioOptionsBox" class="hidden space-y-3">
             <div>
               <label class="block text-xs font-medium text-zinc-600 mb-1.5">ไอคอนด้านขวาชื่อเพลง</label>
@@ -417,13 +453,24 @@
                 <button type="button" data-ytright="none" class="ytright-btn py-2 px-2 rounded-lg text-xs font-medium border transition cursor-pointer">ไม่มี</button>
               </div>
             </div>
+
+            <div class="pt-2 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none py-1">
+                <input id="ytMilestoneToggle" type="checkbox" class="w-4 h-4 accent-charcoal rounded" />
+                <span>ป้าย Milestone (เช่น 4M VIEWS)</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none py-1">
+                <input id="ytPlatformTagToggle" type="checkbox" class="w-4 h-4 accent-charcoal rounded" />
+                <span id="ytPlatformTagLabel">ป้าย YOUTUBE AUDIO</span>
+              </label>
+            </div>
           </div>
 
           <!-- Shared Watermark Option -->
           <div class="pt-3 border-t border-line space-y-2">
             <label class="flex items-center gap-2 text-xs text-ink cursor-pointer select-none">
               <input id="watermarkToggle" type="checkbox" checked class="w-4 h-4 accent-charcoal rounded" />
-              <span>แสดงลายน้ำ TLT </span>
+              <span>แสดงลายน้ำบ้านเบส</span>
             </label>
             <input
               id="watermarkInput"
@@ -615,10 +662,10 @@
       { title: 'All Good', year: '2025', date: 'May 28' },
       { title: 'Living Now', year: '2025', date: 'May 28' },
       { title: 'Yumenotsuzuki', year: '2025', date: 'May 28' },
-      { title: 'If You Don’t Mean It', year: '2025', date: 'Nov 24' },
-      { title: 'No Pressure', year: '2025', date: 'Nov 24' },
-      { title: 'OUTWEST', year: '2025', date: 'Nov 24' },
-      { title: 'IRL', year: '2025', date: 'Nov 24' },
+      { title: 'If You Don’t Mean It', year: '2026', date: 'Jan 1' },
+      { title: 'No Pressure', year: '2026', date: 'Jan 1' },
+      { title: 'OUTWEST', year: '2026', date: 'Jan 1' },
+      { title: 'IRL', year: '2026', date: 'Jan 1' },
     ];
 
     const LAYOUTS = {
@@ -626,13 +673,14 @@
       card: { width: 1200, height: 675, label: '2400 × 1350 px' },
       square: { width: 1080, height: 1080, label: '2160 × 2160 px' },
       ytaudio: { width: 1080, height: 1420, label: '2160 × 2840 px' },
+      ytmv: { width: 1280, height: 1040, label: '2560 × 2080 px' },
     };
 
     // =========================================================================
     // 2. STATE
     // =========================================================================
     const state = {
-      platform: 'spotify', // 'spotify' | 'ytmusic' | 'ytaudio'
+      platform: 'spotify', // 'spotify' | 'ytmusic' | 'ytaudio' | 'ytmv'
       activePreset: 'deep-graphite',
       colors: {
         bg: '#2E2C39',
@@ -642,6 +690,7 @@
         icon: '#AFA3D6',
       },
       songTitle: 'Sweet As Sin',
+      rawSongName: 'Sweet As Sin',
       songSearch: '',
       artist: 'TEN',
       streamCount: '9,002,581',
@@ -655,7 +704,7 @@
       milestoneCustom: '',
       showSuffix: true, // for YT Music "plays"
       showPlatformBadge: false, // for YT Music label
-      // YT Audio fields
+      // YT Audio & YT MV fields
       ytFullViews: '4,037,055',
       ytCardViews: '4M',
       ytCardViewsManual: false,
@@ -663,6 +712,12 @@
       ytYear: '2025',
       ytDate: 'Mar 24',
       ytRightIcon: 'close', // 'close' | 'youtube' | 'none'
+      ytShowMilestone: false,
+      ytShowPlatformTag: false,
+      // YT MV specific fields
+      ytMvChannel: 'SMTOWN',
+      ytMvDuration: '03:18',
+      ytMvProgressBar: true,
       // Shared
       showWatermark: true,
       watermarkText: '@tenlee_team',
@@ -686,9 +741,11 @@
     const coverFileInput = document.getElementById('coverFileInput');
     const coverThumbPreview = document.getElementById('coverThumbPreview');
     const coverFileName = document.getElementById('coverFileName');
+    const coverHelperText = document.getElementById('coverHelperText');
     const clearCoverBtn = document.getElementById('clearCoverBtn');
 
     const songTitleInput = document.getElementById('songTitleInput');
+    const formatMvTitleBtn = document.getElementById('formatMvTitleBtn');
     const songSearchInput = document.getElementById('songSearchInput');
     const songCountBadge = document.getElementById('songCountBadge');
     const songChips = document.getElementById('songChips');
@@ -707,6 +764,10 @@
     const ytLikesInput = document.getElementById('ytLikesInput');
     const ytYearInput = document.getElementById('ytYearInput');
     const ytDateInput = document.getElementById('ytDateInput');
+    const ytMvExtraFields = document.getElementById('ytMvExtraFields');
+    const ytMvChannelInput = document.getElementById('ytMvChannelInput');
+    const ytMvDurationInput = document.getElementById('ytMvDurationInput');
+    const ytMvProgressToggle = document.getElementById('ytMvProgressToggle');
 
     const horizontalOptionsBox = document.getElementById('horizontalOptionsBox');
     const leftBtns = document.querySelectorAll('.left-btn');
@@ -724,6 +785,9 @@
 
     const ytAudioOptionsBox = document.getElementById('ytAudioOptionsBox');
     const ytRightBtns = document.querySelectorAll('.ytright-btn');
+    const ytMilestoneToggle = document.getElementById('ytMilestoneToggle');
+    const ytPlatformTagToggle = document.getElementById('ytPlatformTagToggle');
+    const ytPlatformTagLabel = document.getElementById('ytPlatformTagLabel');
 
     const watermarkToggle = document.getElementById('watermarkToggle');
     const watermarkInput = document.getElementById('watermarkInput');
@@ -860,7 +924,7 @@
           clearCoverBtn.classList.remove('hidden');
 
           // Auto-switch left icon to Album Cover when in Spotify / YT Music
-          if (state.platform !== 'ytaudio') {
+          if (state.platform === 'spotify' || state.platform === 'ytmusic') {
             state.leftElement = 'cover';
             updateOptionButtons();
           }
@@ -879,21 +943,33 @@
       const isSpotify = state.platform === 'spotify';
       const isYTM = state.platform === 'ytmusic';
       const isYTA = state.platform === 'ytaudio';
+      const isYTMV = state.platform === 'ytmv';
+      const isVerticalYT = isYTA || isYTMV;
 
       platformBtns.forEach((btn) => {
         const active = btn.dataset.platform === state.platform;
-        btn.className = `platform-btn px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${
+        btn.className = `platform-btn px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer ${
           active
             ? 'bg-charcoal text-white'
             : 'text-zinc-600 hover:text-ink'
         }`;
       });
 
+      // Dynamic cover helper text & aspect ratio badge
+      coverHelperText.textContent = isYTMV ? 'แนะนำ 16:9 (แนวนอน)' : 'แนะนำ 1:1 (จัตุรัส)';
+      if (!state.coverImage) {
+        coverThumbPreview.textContent = isYTMV ? '16:9' : '1:1';
+      }
+
       // Toggle stat inputs & option blocks
-      horizontalStatsFields.classList.toggle('hidden', isYTA);
-      ytAudioStatsFields.classList.toggle('hidden', !isYTA);
-      horizontalOptionsBox.classList.toggle('hidden', isYTA);
-      ytAudioOptionsBox.classList.toggle('hidden', !isYTA);
+      horizontalStatsFields.classList.toggle('hidden', isVerticalYT);
+      ytAudioStatsFields.classList.toggle('hidden', !isVerticalYT);
+      ytMvExtraFields.classList.toggle('hidden', !isYTMV);
+      formatMvTitleBtn.classList.toggle('hidden', !isYTMV);
+
+      horizontalOptionsBox.classList.toggle('hidden', isVerticalYT);
+      ytAudioOptionsBox.classList.toggle('hidden', !isVerticalYT);
+      ytPlatformTagLabel.textContent = isYTMV ? 'ป้าย OFFICIAL MV' : 'ป้าย YOUTUBE AUDIO';
 
       // YT Music specific toggles
       ytStreamHint.classList.toggle('hidden', !isYTM);
@@ -909,8 +985,11 @@
       } else if (isYTM) {
         trackLinkLabel.textContent = 'ลิงก์ YouTube Music (ไม่บังคับ)';
         trackLinkInput.placeholder = 'https://music.youtube.com/watch?v=...';
-      } else {
+      } else if (isYTA) {
         trackLinkLabel.textContent = 'ลิงก์ YouTube Audio (ไม่บังคับ)';
+        trackLinkInput.placeholder = 'https://youtu.be/...';
+      } else {
+        trackLinkLabel.textContent = 'ลิงก์ YouTube MV (ไม่บังคับ)';
         trackLinkInput.placeholder = 'https://youtu.be/...';
       }
 
@@ -1014,6 +1093,7 @@
         }`;
 
         btn.addEventListener('click', () => {
+          state.rawSongName = song.title;
           state.songTitle = song.title;
           songTitleInput.value = song.title;
           state.ytYear = song.year;
@@ -1058,7 +1138,12 @@
         }`;
       });
 
-      const activeLayoutKey = state.platform === 'ytaudio' ? 'ytaudio' : state.layout;
+      const activeLayoutKey =
+        state.platform === 'ytaudio'
+          ? 'ytaudio'
+          : state.platform === 'ytmv'
+            ? 'ytmv'
+            : state.layout;
       resolutionBadge.textContent = LAYOUTS[activeLayoutKey].label;
     }
 
@@ -1108,6 +1193,8 @@
     function drawCanvas() {
       if (state.platform === 'ytaudio') {
         drawYouTubeAudioCard();
+      } else if (state.platform === 'ytmv') {
+        drawYouTubeMVCard();
       } else {
         drawHorizontalCard();
       }
@@ -1385,6 +1472,35 @@
         ctx.fillText('คลิก ลากวาง หรือกด Ctrl+V เพื่อวางรูป', W / 2, coverH / 2 + 30);
       }
 
+      // Optional top overlay pills (Platform Tag & Milestone)
+      if (state.ytShowPlatformTag) {
+        const tag = 'YOUTUBE AUDIO';
+        ctx.font = `700 22px ${FONT_STACK}`;
+        const tw = ctx.measureText(tag).width;
+        const px = 22, ph = 44, pw = tw + px * 2;
+        roundRectPath(ctx, 32, 32, pw, ph, 10);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, 32 + px, 32 + ph / 2 + 1);
+      }
+
+      if (state.ytShowMilestone) {
+        const mLabel = `${(state.ytCardViews.trim() || '4M').toUpperCase()} VIEWS`;
+        ctx.font = `700 22px ${FONT_STACK}`;
+        const tw = ctx.measureText(mLabel).width;
+        const px = 22, ph = 44, pw = tw + px * 2;
+        roundRectPath(ctx, W - 32 - pw, 32, pw, ph, 10);
+        ctx.fillStyle = state.colors.bg;
+        ctx.fill();
+        ctx.fillStyle = state.colors.title;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(mLabel, W - 32 - pw + px, 32 + ph / 2 + 1);
+      }
+
       // 2. Bottom Solid Panel (y: 1080 -> 1420, height: 340)
       const sheetY = coverH;
       const sheetH = H - sheetY;
@@ -1470,15 +1586,215 @@
       ctx.restore();
     }
 
+    function drawYouTubeMVCard() {
+      const spec = LAYOUTS.ytmv;
+      const scale = 2;
+      const W = spec.width; // 1280
+      const H = spec.height; // 1040
+      const thumbH = 720; // 16:9 widescreen thumbnail
+
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+
+      ctx.save();
+      ctx.scale(scale, scale);
+      ctx.clearRect(0, 0, W, H);
+
+      // Outer rounded card clip
+      roundRectPath(ctx, 0, 0, W, H, 32);
+      ctx.fillStyle = state.colors.bg;
+      ctx.fill();
+      ctx.clip();
+
+      // 1. Top 16:9 MV Thumbnail (1280 x 720)
+      if (state.coverImage) {
+        const img = state.coverImage;
+        const targetRatio = W / thumbH;
+        const imgRatio = img.width / img.height;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (imgRatio > targetRatio) {
+          sw = img.height * targetRatio;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / targetRatio;
+          sy = (img.height - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, thumbH);
+      } else {
+        // Clean 16:9 placeholder
+        ctx.fillStyle = hexToRgba(state.colors.title, 0.08);
+        ctx.fillRect(0, 0, W, thumbH);
+
+        ctx.strokeStyle = hexToRgba(state.colors.title, 0.22);
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 12]);
+        roundRectPath(ctx, 180, 120, W - 360, thumbH - 240, 24);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = hexToRgba(state.colors.title, 0.65);
+        ctx.font = `600 36px ${FONT_STACK}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('อัปโหลดรูปปก MV (16:9 แนวนอน)', W / 2, thumbH / 2 - 20);
+
+        ctx.fillStyle = hexToRgba(state.colors.sub, 0.75);
+        ctx.font = `400 24px ${FONT_STACK}`;
+        ctx.fillText('คลิก ลากวาง หรือกด Ctrl+V เพื่อวางรูป', W / 2, thumbH / 2 + 30);
+      }
+
+      // Optional top overlay pills
+      if (state.ytShowPlatformTag) {
+        const tag = 'OFFICIAL MV';
+        ctx.font = `700 22px ${FONT_STACK}`;
+        const tw = ctx.measureText(tag).width;
+        const px = 22, ph = 44, pw = tw + px * 2;
+        roundRectPath(ctx, 32, 32, pw, ph, 10);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, 32 + px, 32 + ph / 2 + 1);
+      }
+
+      if (state.ytShowMilestone) {
+        const mLabel = `${(state.ytCardViews.trim() || '10M').toUpperCase()} VIEWS`;
+        ctx.font = `700 22px ${FONT_STACK}`;
+        const tw = ctx.measureText(mLabel).width;
+        const px = 22, ph = 44, pw = tw + px * 2;
+        roundRectPath(ctx, W - 32 - pw, 32, pw, ph, 10);
+        ctx.fillStyle = state.colors.bg;
+        ctx.fill();
+        ctx.fillStyle = state.colors.title;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(mLabel, W - 32 - pw + px, 32 + ph / 2 + 1);
+      }
+
+      // Optional Bottom-Right Duration Pill (e.g. 03:18)
+      const dur = state.ytMvDuration.trim();
+      if (dur) {
+        ctx.font = `600 24px ${FONT_STACK}`;
+        const tw = ctx.measureText(dur).width;
+        const px = 14, ph = 40, pw = tw + px * 2;
+        const dx = W - 28 - pw;
+        const dy = thumbH - 28 - ph;
+        roundRectPath(ctx, dx, dy, pw, ph, 8);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.82)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dur, dx + pw / 2, dy + ph / 2 + 1);
+      }
+
+      // Optional Subtle YouTube Red Progress Bar at bottom edge of 16:9 thumbnail
+      if (state.ytMvProgressBar) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.fillRect(0, thumbH - 6, W, 6);
+        ctx.fillStyle = '#FF0033';
+        ctx.fillRect(0, thumbH - 6, W * 0.82, 6);
+      }
+
+      // 2. Bottom Solid Stats Panel (y: 720 -> 1040, height: 320)
+      const sheetY = thumbH;
+      const sheetH = H - sheetY;
+      ctx.fillStyle = state.colors.bg;
+      ctx.fillRect(0, sheetY, W, sheetH);
+
+      // Subtle grab handle
+      const handleW = 96;
+      const handleH = 7;
+      roundRectPath(ctx, (W - handleW) / 2, sheetY + 18, handleW, handleH, 999);
+      ctx.fillStyle = hexToRgba(state.colors.sub, 0.42);
+      ctx.fill();
+
+      // Title + Optional Channel Subtitle + Right Icon
+      const padX = 56;
+      const hasChannel = Boolean(state.ytMvChannel.trim());
+      const titleRowY = hasChannel ? sheetY + 80 : sheetY + 94;
+      let rightReserve = 0;
+
+      if (state.ytRightIcon === 'close') {
+        const s = 18;
+        const cx = W - padX - s;
+        const cy = sheetY + 92;
+        ctx.strokeStyle = state.colors.icon;
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - s, cy - s);
+        ctx.lineTo(cx + s, cy + s);
+        ctx.moveTo(cx + s, cy - s);
+        ctx.lineTo(cx - s, cy + s);
+        ctx.stroke();
+        rightReserve = 72;
+      } else if (state.ytRightIcon === 'youtube') {
+        const lw = 58;
+        const lh = 40;
+        drawYouTubeRectLogo(ctx, W - padX - lw, sheetY + 92 - lh / 2, lw, lh, state.colors.icon, state.colors.bg);
+        rightReserve = 84;
+      }
+
+      const rawTitle = state.songTitle.trim() || "TEN 텐 'STUNNER' MV";
+      ctx.font = `700 44px ${FONT_STACK}`;
+      ctx.fillStyle = state.colors.title;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(fitTextWithEllipsis(ctx, rawTitle, W - padX * 2 - rightReserve), padX, titleRowY);
+
+      if (hasChannel) {
+        ctx.font = `500 24px ${FONT_STACK}`;
+        ctx.fillStyle = state.colors.sub;
+        ctx.fillText(state.ytMvChannel.trim(), padX, titleRowY + 40);
+      }
+
+      // 3-Column Stats Row: Likes | Views | Year/Date
+      const statsY = sheetY + 210;
+      const colW = (W - padX * 2) / 3;
+      const cols = [
+        { top: state.ytLikes.trim() || '0', bottom: 'Likes' },
+        { top: state.ytCardViews.trim() || '0', bottom: 'Views' },
+        { top: state.ytYear.trim() || '2025', bottom: state.ytDate.trim() || 'Mar 24' },
+      ];
+
+      cols.forEach((col, i) => {
+        const cx = padX + colW * i + colW / 2;
+
+        ctx.font = `700 44px ${FONT_STACK}`;
+        ctx.fillStyle = state.colors.count;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(col.top, cx, statsY);
+
+        ctx.font = `500 25px ${FONT_STACK}`;
+        ctx.fillStyle = state.colors.sub;
+        ctx.fillText(col.bottom, cx, statsY + 44);
+      });
+
+      // Optional Watermark
+      if (state.showWatermark && state.watermarkText.trim()) {
+        ctx.font = `500 20px ${FONT_STACK}`;
+        ctx.fillStyle = hexToRgba(state.colors.sub, 0.55);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(state.watermarkText.trim(), W - 36, H - 16);
+      }
+
+      ctx.restore();
+    }
+
     // =========================================================================
     // 8. AUTO X (TWITTER) CAPTION GENERATOR
     // =========================================================================
     function updateCaption() {
       const song = state.songTitle.trim() || 'Sweet As Sin';
-      const tagSong = sanitizeForHashtag(song);
+      const baseName = state.rawSongName || song;
+      const tagSong = sanitizeForHashtag(state.platform === 'ytmv' ? baseName : song);
       const url = state.trackLink.trim();
 
-      if (state.platform === 'ytaudio') {
+      if (state.platform === 'ytaudio' || state.platform === 'ytmv') {
         const fullViews = state.ytFullViews.trim() || '0';
         const num = parseCountNumber(fullViews);
         const mText = num >= 1_000_000
@@ -1487,10 +1803,11 @@
             ? `${Math.floor(num / 1_000)}K`
             : fullViews;
         const linkLine = url ? `\n🐱 ${url}` : '';
+        const typeLabel = state.platform === 'ytmv' ? 'MV' : 'audio ver.';
 
         captionOutput.value = `Congratulations!
 
-#TEN_${tagSong} audio ver. surpasses over ${mText} views on YouTube 🎉
+#TEN_${tagSong} ${typeLabel} surpasses over ${mText} views on YouTube 🎉
 
 📈 ${fullViews} views${linkLine}
 
@@ -1536,8 +1853,12 @@ Don’t forget to like, comment, share, and subscribe!
     function downloadPNG() {
       try {
         const link = document.createElement('a');
-        const cleanSong = sanitizeFilename(state.songTitle);
-        link.download = `TEN_${cleanSong}_${state.platform}.png`;
+        const cleanSong = sanitizeFilename(state.rawSongName || state.songTitle).toLowerCase();
+        const countTag = (state.platform === 'ytaudio' || state.platform === 'ytmv')
+          ? (state.ytCardViews.trim() || 'views').toLowerCase()
+          : getAutoMilestoneText().split(' ')[0].toLowerCase();
+        const platTag = state.platform === 'ytmv' ? 'yt-mv' : state.platform === 'ytaudio' ? 'yt-audio' : state.platform;
+        link.download = `ten-${cleanSong}-${platTag}-${countTag}.png`;
         link.href = canvas.toDataURL('image/png', 1.0);
         document.body.appendChild(link);
         link.click();
@@ -1636,7 +1957,7 @@ Don’t forget to like, comment, share, and subscribe!
     clearCoverBtn.addEventListener('click', () => {
       state.coverImage = null;
       coverFileInput.value = '';
-      coverThumbPreview.textContent = '1:1';
+      coverThumbPreview.textContent = state.platform === 'ytmv' ? '16:9' : '1:1';
       coverFileName.textContent = 'ยังไม่ได้เลือกรูปปก';
       clearCoverBtn.classList.add('hidden');
       drawCanvas();
@@ -1645,7 +1966,23 @@ Don’t forget to like, comment, share, and subscribe!
     // Song Info
     songTitleInput.addEventListener('input', (e) => {
       state.songTitle = e.target.value;
+      if (!e.target.value.includes("TEN 텐 '")) {
+        state.rawSongName = e.target.value;
+      }
       renderSongChips();
+      drawCanvas();
+      updateCaption();
+    });
+
+    formatMvTitleBtn.addEventListener('click', () => {
+      const clean = (state.rawSongName || state.songTitle)
+        .replace(/^TEN\s+텐\s+'/i, '')
+        .replace(/'\s+MV$/i, '')
+        .trim() || 'STUNNER';
+      state.rawSongName = clean;
+      const formatted = `TEN 텐 '${clean}' MV`;
+      state.songTitle = state.songTitle === formatted ? clean : formatted;
+      songTitleInput.value = state.songTitle;
       drawCanvas();
       updateCaption();
     });
@@ -1721,7 +2058,28 @@ Don’t forget to like, comment, share, and subscribe!
       drawCanvas();
     });
 
-    // Card Options
+    ytMvChannelInput.addEventListener('input', (e) => {
+      state.ytMvChannel = e.target.value;
+      drawCanvas();
+    });
+    ytMvDurationInput.addEventListener('input', (e) => {
+      state.ytMvDuration = e.target.value;
+      drawCanvas();
+    });
+    ytMvProgressToggle.addEventListener('change', (e) => {
+      state.ytMvProgressBar = e.target.checked;
+      drawCanvas();
+    });
+
+    ytMilestoneToggle.addEventListener('change', (e) => {
+      state.ytShowMilestone = e.target.checked;
+      drawCanvas();
+    });
+    ytPlatformTagToggle.addEventListener('change', (e) => {
+      state.ytShowPlatformTag = e.target.checked;
+      drawCanvas();
+    });
+
     leftBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.leftElement = btn.dataset.left;
